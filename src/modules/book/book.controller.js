@@ -33,6 +33,12 @@ const viewBooks = async (req, res) => {
   }
 };
 
+const filterBooks =  async (req, res) =>{
+    const title = req?.query?.title;
+    const author = req?.query?.author;
+    const genre = req?.query?.genre;
+    
+}
 const updateBook = async (req, res) => {
   try {
     const result = await bookServices.updateBook(req.params.id, req.body);
@@ -70,4 +76,5 @@ export const bookController = {
   viewBooks,
   updateBook,
   deleteBook,
+  filterBooks,
 };

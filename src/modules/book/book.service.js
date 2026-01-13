@@ -2,16 +2,26 @@ import { ObjectId } from "mongodb";
 import { getDB } from "../../config/getDB.js";
 
 const db = await getDB();
-const bookCollections = await db.collection("books");
+export const bookCollections = await db.collection("books");
 
 const createBook = async (payload) => {
-  const result = await bookCollections.insertOne(payload);
+  const bookInfo = {
+    ...payload,
+    createdAt : new Date(),
+    shavedCount : 0,
+
+  };
+  const result = await bookCollections.insertOne(bookInfo);
   return result;
 };
+
 const viewBooks = async () => {
   return await bookCollections.find().toArray();
 };
 
+const filterBooks = async () => {
+    console.log("first")
+};
 const updateBook = async (id, payload) => {
   const filter = { _id: new ObjectId(id) };
   const book = await bookCollections.findOne(filter);
@@ -46,4 +56,5 @@ export const bookServices = {
   viewBooks,
   updateBook,
   deleteBook,
+  filterBooks,
 };
