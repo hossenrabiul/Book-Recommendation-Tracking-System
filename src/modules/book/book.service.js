@@ -7,9 +7,8 @@ export const bookCollections = await db.collection("books");
 const createBook = async (payload) => {
   const bookInfo = {
     ...payload,
-    createdAt : new Date(),
-    shavedCount : 0,
-
+    createdAt: new Date(),
+    shavedCount: 0,
   };
   const result = await bookCollections.insertOne(bookInfo);
   return result;
@@ -19,8 +18,39 @@ const viewBooks = async () => {
   return await bookCollections.find().toArray();
 };
 
-const filterBooks = async () => {
-    console.log("first")
+const filterBooks = async (title, author, genre) => {
+  let queryResult = [];
+  if (title) {
+    const result = await bookCollections
+      .find({
+        title: { $regex: title, $options: "i" },
+      })
+      .toArray();
+    if (result) {
+      queryResult.push(result);
+    }
+  }
+  if (author) {
+    const result = await bookCollections
+      .find({
+        author: { $regex: author, $options: "i" },
+      })
+      .toArray();
+    if (result) {
+      queryResult.push(result);
+    }
+  }
+   if (genre) {
+    const result = await bookCollections
+      .find({
+        genre: { $in: genre}
+      })
+      .toArray();
+    if (result) {
+      queryResult.push(result);
+    }
+  }
+  return queryResult;
 };
 const updateBook = async (id, payload) => {
   const filter = { _id: new ObjectId(id) };

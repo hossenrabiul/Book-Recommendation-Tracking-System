@@ -10,6 +10,8 @@ import { config } from "./config/index.js";
 import { initDB } from "./config/DB.js";
 import { bookRoute } from "./modules/book/book.routes.js";
 import { reviewRoute } from "./modules/review/review.routes.js";
+import { userRoute } from "./modules/user/user.routes.js";
+import { categoryRoute } from "./modules/categories/categori.route.js";
 
 const PORT = config.port;
 
@@ -23,6 +25,11 @@ app.get("/", (req, res) => {
 app.use("/auth", authRoute);
 app.use("/book", bookRoute);
 app.use("/review", reviewRoute);
+app.use("/user", userRoute);
+app.use("/category", categoryRoute);
+
+
+
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });

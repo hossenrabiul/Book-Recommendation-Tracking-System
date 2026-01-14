@@ -33,12 +33,27 @@ const viewBooks = async (req, res) => {
   }
 };
 
-const filterBooks =  async (req, res) =>{
-    const title = req?.query?.title;
-    const author = req?.query?.author;
-    const genre = req?.query?.genre;
-    
-}
+const filterBooks = async (req, res) => {
+  const title = req?.query?.title;
+  const author = req?.query?.author;
+  const genre = req?.query?.genre;
+  const genreArray = genre.split(',').map((c) => c)
+
+  try {
+    const result = await bookServices.filterBooks(title, author, genreArray)
+    res.status(200).json({
+      success: true,
+      message: "Book Retrived successfully",
+      data: result,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: "Failed to retrive book!",
+      err: error.message,
+    });
+  }
+};
 const updateBook = async (req, res) => {
   try {
     const result = await bookServices.updateBook(req.params.id, req.body);
